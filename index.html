@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dossier Spazio · 2 dicembre 2026</title>
+<meta name="description" content="Dossier settimanale di notizie spaziali: missioni, lanci e scienza.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a weekly briefing read on a Saturday morning
+   IDEA a mission-control night plate: dark sky, dated entries like a flight log
+   PICTURE a star field with the week's orbit arcs, then a calendar strip of the coming dates
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a for what matters
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT title and highlights over the sky band; calendar strip; sections of cards in 2-3 columns, 1 on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#07182c);--panel:light-dark(#ffffff,#0d2440);--ink:light-dark(#0a1d33,#eef5ff);--soft:light-dark(#4b5d73,#a9bdd4);--line:light-dark(#d6e0ec,#1d3a5c);--sky:#8fd3ff;--pink:#ff5c8a;--deep:#0a2540}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#eef5ff;position:relative;overflow:hidden}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.kicker{color:var(--sky);font-weight:600;margin:0 0 8px}
+h1{font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.lead{max-width:62ch;font-size:17px;color:#cfe3f7;margin:0}
+.lang{margin-top:14px;font-size:14px;color:#a9c4de}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 28px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(143,211,255,.25)}
+.day{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline;padding:5px 0 5px 10px;border-left:3px solid rgba(143,211,255,.35);font-size:15px;line-height:1.35;color:#cfe3f7}
+.day b{font-weight:700;color:#fff;white-space:nowrap}
+.day.hot{border-left-color:var(--pink)}
+.day b.y{color:#ffd23f}
+.y{color:#ffd23f;font-weight:700}
+.calh{margin:22px 0 0;font-size:14px;color:var(--sky);font-weight:600}
+mark.m{background:light-dark(#ffe066,transparent);color:light-dark(#0a1d33,#ffd23f);font-weight:700;padding:0 2px;border-radius:2px}
+.mis{position:absolute;left:12px;top:10px;background:rgba(7,24,44,.85);color:#ffd23f;font-weight:700;font-size:13px;padding:3px 9px;border-radius:20px}
+#reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.slide{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.slide .pic{height:36dvh;flex:none}
+.slide .body{padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));gap:10px}
+.slide h3{font-size:24px;line-height:1.2;margin:0}
+.slide p{font-size:17px;margin:0}
+.slide .src a{display:inline-block;margin-top:6px;padding:10px 14px;border:1px solid currentColor;border-radius:8px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+#close{position:fixed;z-index:21;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(7,24,44,.85);color:#fff;font-size:22px}
+@media(max-width:600px){.card{cursor:pointer}.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.more{display:block}}
+.more{display:none;font-size:13px;color:var(--soft)}
+.card.slide{border-radius:0;border:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:600px){.slide p{display:block;-webkit-line-clamp:unset;overflow:visible}}
+h2{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:120px;background:var(--deep);position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{height:170px}
+.slide .pic{height:40dvh}
+.pic .tag{position:absolute;left:12px;bottom:10px;background:rgba(7,24,44,.8);color:#fff;font-size:13px;padding:3px 9px;border-radius:20px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:13px;color:var(--soft)}
+.card h3{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
+.card p{margin:0;font-size:15.5px}
+.src{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.src a{color:light-dark(#c2185b,var(--pink));text-decoration:none}
+.src a:hover{text-decoration:underline}
+.top{border-color:var(--pink)}
+.it .pic{border-top:5px solid;border-image:linear-gradient(90deg,#0b8a46 0 33%,#ffffff 33% 67%,#c8102e 67%) 1}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){h2{font-size:26px}.pic{height:96px}}
+</style>
+
+<header class="hero band">
+<svg class="sky" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sky"></svg>
+<div class="wrap">
+<p class="kicker">Dossier spaziale settimanale · edizione di prova</p>
+<h1>Settimana 24 novembre – 2 dicembre 2026</h1>
+<p class="lead"><b class="y">BepiColombo</b> è finalmente in orbita attorno a Mercurio, <b class="y">Hera</b> mostra il cratere lasciato da DART su Dimorphos, la Cina porta con <b class="y">Shenzhou-24</b> il primo astronauta straniero su Tiangong e Thales Alenia Space punta sul calcolo in orbita con Cisco.</p>
+<p class="lang">Notizie da fonti italiane riassunte in italiano; fonti estere in inglese. Ogni scheda porta all'articolo originale.</p>
+<p class="calh">Prossimi appuntamenti</p>
+<div class="cal" aria-label="Prossimi appuntamenti">
+<div class="day"><b>3 dic</b><span><b class="y">Europa Clipper</b> sorvola la Terra verso Giove</span></div>
+<div class="day"><b>4 dic</b><span><b class="y">NROL-132</b> su Falcon 9 da Vandenberg</span></div>
+<div class="day"><b>9 dic</b><span><b class="y">BepiColombo</b>: separazione di MPO e Mio</span></div>
+<div class="day hot"><b>15 dic</b><span><b class="y">Ministeriale ESA</b> a Roma</span></div>
+<div class="day"><b>17 dic</b><span>Prossimo volo <b class="y">Ariane 6</b></span></div>
+<div class="day hot"><b>30–31 dic</b><span><b class="y">Vega C</b> lancia i primi 6 SAR di <b class="y">IRIDE</b></span></div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+<h2>Italia</h2>
+<p class="sub">ASI, industria italiana e testate di settore italiane.</p>
+<div class="grid it" id="g-it"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Exploration &amp; science</h2>
+<p class="sub">Planetary missions, astronomy and Earth observation.</p>
+<div class="grid" id="g-sci"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Launches &amp; human spaceflight</h2>
+<p class="sub">Rockets that flew this week and crews in orbit.</p>
+<div class="grid" id="g-fly"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Industry &amp; policy</h2>
+<p class="sub">Contracts, companies and the budget decisions ahead.</p>
+<div class="grid" id="g-biz"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+Fonti consultate: NASA, ESA, ASI, CNES, Thales Alenia Space, Space.com, European Spaceflight, AstroSpace.it, Websim, Reuters, NewsBytes, CASRAI. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Prossima edizione: sabato 5 dicembre, ore 10.
+</div></footer>
+</main>
+<div id="reader" hidden role="dialog" aria-label="Lettura notizie"></div>
+<button id="close" hidden aria-label="Chiudi">✕</button>
+
+<script>
+{
+const N={
+it:[
+{k:"science",t:"ASI · 2 dic",h:"LARES 2 conferma Einstein: risultati su Nature",p:"Un team internazionale guidato da Ignazio Ciufolini ha misurato il trascinamento dello spaziotempo (frame-dragging) con i dati orbitali del satellite italiano LARES 2, lanciato con Vega C nel 2022. L'incertezza è di circa una parte su mille, oltre dieci volte meglio delle misure precedenti. Lo studio nasce da un accordo tra ASI e la Scuola di Ingegneria Aerospaziale della Sapienza.",u:"https://www.asi.it/2026/12/lares-2-conferma-einstein-su-nature-i-risultati-di-uno-studio-realizzato-nellambito-di-un-accordo-asi-sapienza/",s:"asi.it",top:1},
+{k:"sat",t:"AstroSpace.it · 30 nov",h:"I primi sei satelliti radar di IRIDE si preparano al lancio con Vega C",p:"A Kourou sono in corso le ultime integrazioni dei primi sei satelliti SAR di IRIDE costruiti da Thales Alenia Space. Il lancio con Vega C è ora previsto per il 30-31 dicembre, slittato da inizio mese per la consegna in ritardo dei satelliti, arrivati in Guyana il 9 novembre. Sarà il primo Vega C dedicato a IRIDE, finora lanciata in rideshare su Falcon 9.",u:"https://www.astrospace.it/2026/11/30/i-primi-sei-satelliti-radar-di-iride-costruiti-da-thales-alenia-space-si-preparano-al-lancio-con-vega-c/",s:"astrospace.it"},
+{k:"asteroid",t:"ASI · 25 nov",h:"Hera rilascia le prime immagini: tanta Italia a bordo",p:"Durante la diretta del 25 novembre sono state mostrate le prime immagini dettagliate di Didymos e Dimorphos riprese dalla sonda ESA Hera. L'ASI ricorda i contributi italiani: il CubeSat Milani, lo strumento VISTA dell'INAF, il transponder di Thales Alenia Space, i pannelli di Leonardo e la propulsione di Avio.",u:"https://www.asi.it/2026/11/hera-la-missione-di-difesa-planetaria-rilascia-le-prime-immagini/",s:"asi.it"},
+{k:"policy",t:"ASI · 30 nov",h:"Stati Generali della Space Economy: nasce lo Smart Space Pact",p:"Al MiCo di Milano si è chiusa la terza edizione degli Stati Generali della Space Economy dopo 20 tappe in tutta Italia. Il documento finale, lo Smart Space Pact, sarà consegnato al Comitato interministeriale per le politiche spaziali. Il commissario ASI Mario Cospito ha richiamato la Ministeriale intermedia ESA del 15 dicembre a Roma.",u:"https://www.asi.it/2026/11/stati-generali-della-space-economy-nasce-lo-smart-space-act/",s:"asi.it"},
+{k:"rocket",t:"Websim · 25 nov",h:"Avio: decimo lancio di Ariane 6 completato con successo",p:"Il 24 novembre Ariane 6, in configurazione a quattro booster P160C, ha messo in orbita 36 satelliti Amazon Leo: quinta missione dell'anno e quarta per Amazon. Il commento di mercato collega i booster prodotti da Avio, condivisi con Vega C, ai volumi attesi dal contratto Amazon Leo.",u:"https://www.websim.it/azioni/blue-chip/avio-nuovo-lancio-ariane-6-completato-con-successo-20261125081641/",s:"websim.it"},
+{k:"probe",t:"AstroSpace.it · 30 nov",h:"Voyager 1 non invia più dati a Terra dal 14 novembre",p:"La sonda continua a trasmettere il segnale portante, ma non più dati scientifici né di ingegneria: la NASA sospetta il computer di bordo che raccoglie i dati dei sottosistemi. A oltre un giorno luce di distanza ogni verifica richiede circa due giorni, quindi la diagnosi può durare settimane. Un caso simile nel 2023 era stato risolto a distanza.",u:"https://www.astrospace.it/2026/11/30/voyager-1-non-invia-piu-dati-a-terra-dal-14-novembre-la-nasa-sta-cercando-la-causa/",s:"astrospace.it"}
+],
+sci:[
+{k:"planet",t:"ESA · 23 Nov",h:"BepiColombo safely in Mercury orbit despite unexpected challenge",p:"The orbit insertion burn on 21 November ended early at about 77% of the planned velocity change because of a software issue in attitude guidance and thruster control. The spacecraft still reached a stable, longer 75-hour orbit through weak stability capture, a first for a planetary arrival. Separation of the two science orbiters is planned for 9 December, with science from April 2027.",u:"https://www.esa.int/articles/about-us/directorates/operations/bepicolombo-safely-in-mercury-orbit-despite-unexpected-challenge",s:"esa.int",top:1},
+{k:"asteroid",t:"ESA · 25 Nov",h:"Hera reveals stadium-sized crater left by DART on Dimorphos",p:"Hera's first close look shows a stadium-sized crater flattening one face of Dimorphos where NASA's DART struck in 2022. The moonlet is now tumbling chaotically, and hundreds of metre-scale boulders orbit the pair. Hera will move in to about 13 km in December and release two CubeSats in January 2027.",u:"https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",s:"esa.int"},
+{k:"galaxy",t:"ESA · 24 Nov",h:"Euclid breaks its own quasar record by 40 million years",p:"Euclid found quasar J1504+6252 at redshift 8.13, seen 630 million years after the Big Bang: the most distant known. Webb follow-up puts its black hole at about 360 million solar masses. Such an early giant adds pressure on models of how black holes grew so fast.",u:"https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-breaks-own-quasar-record-by-40-million-years",s:"esa.int"},
+{k:"galaxy",t:"ESA · 26 Nov (release 2 Dec)",h:"Gaia releases its largest-ever goldmine of cosmic data",p:"Gaia Data Release 4, the mission's first principal release, is unveiled today, 2 December, at 14:45 CET. It draws on about half of the observations gathered from 2014 to 2025, covering positions, distances, motions and colours of more than two billion stars.",u:"https://www.esa.int/articles/about-us/directorates/science/gaia/watch-live-gaia-releases-its-largest-ever-goldmine-of-cosmic-data",s:"esa.int"},
+{k:"earth",t:"ESA · 26 Nov",h:"Ozone hole one of the largest in decades",p:"Copernicus Sentinel-5P data show the 2026 Antarctic ozone hole reached 27.3 million km² by 20 September, about 31% above the 20-year average. It was wide rather than unusually deep, driven by a strong and persistent polar vortex. ESA says long-term recovery remains on track.",u:"https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-5p/ozone-hole-one-of-the-largest-in-decades",s:"esa.int"},
+{k:"moon",t:"NewsBytes · 26 Nov",h:"JAXA unveils Chandrayaan-5/LUPEX rover prototype with ISRO",p:"JAXA showed a working prototype of the LUPEX rover at its Chofu Aerospace Centre. The 2028 joint mission with ISRO will look for water and other resources near the lunar south pole. JAXA builds the rover, ISRO the lander and instruments, with tools from NASA and ESA.",u:"https://www.newsbytesapp.com/news/science/jaxa-unveils-chandrayaan-5lupex-rover-prototype-in-japan-with-isro/tldr",s:"newsbytesapp.com"},
+{k:"science",t:"NASA · 1 Dec",h:"NASA launches open-source foundation model for medical research",p:"BridgeRNA is trained on biological data from NASA's Open Science Data Repository and public NIH sources. It is published on Hugging Face and GitHub. In NASA's tests it kept a correlation near 0.90 between predicted and measured gene expression even with 70% of data removed.",u:"https://science.nasa.gov/science-research/biological-foundation-model-open-source/",s:"science.nasa.gov"}
+],
+fly:[
+{k:"station",t:"Space.com · 24 Nov",h:"Shenzhou-24 carries Tiangong's first international astronaut",p:"A Long March 2F lifted off from Jiuquan with Pakistani pilot Muhammad Zeeshan Ali, the first foreign national China has flown. Ali stays about a week and returns with the Shenzhou-23 crew, while Tang Hongbo and Wu Yi remain for six months. Zhu Yangzhu is set to become the first Chinese astronaut to spend a year in orbit.",u:"https://www.space.com/space-exploration/human-spaceflight/china-shenzhou-24-first-international-astronaut-launch-tiangong-space-station",s:"space.com",top:1},
+{k:"station",t:"NASA · 29 Nov – 1 Dec",h:"Cygnus XL (NG CRS-25) launches on Falcon 9 and berths at the ISS",p:"Northrop Grumman's Cygnus XL, named S.S. James \"Jim\" A. Lovell, launched on 29 November from Cape Canaveral with about 11,000 pounds of science and supplies. Canadarm2 captured it on 1 December and it was installed on the Unity module. It stays at the station until May 2027.",u:"https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",s:"nasa.gov"},
+{k:"rocket",t:"CNES · 24 Nov (translated from French)",h:"Ariane 6 flight VA271 deploys 36 Amazon Leo satellites",p:"Ariane 6's tenth flight lifted off from Kourou in the four-booster Ariane 64 version after a one-day delay. The roughly two-hour mission was Arianespace's fourth for Amazon Leo, bringing its total to 136 satellites. The next Ariane 6 flight is expected on 17 December.",u:"https://cnes.fr/en/node/2970",s:"cnes.fr"},
+{k:"moon",t:"Space.com · 27 Nov",h:"Artemis III astronauts meet their Orion spacecraft",p:"Commander Randy Bresnik, Frank Rubio, ESA's Luca Parmitano and Andre Douglas posed with their Orion at Kennedy Space Center. Artemis III will fly to low Earth orbit to rehearse rendezvous and docking with the Blue Moon and Starship landers. Success would open the way to a crewed landing on Artemis IV.",u:"https://www.space.com/space-exploration/artemis/artemis-iii-astronauts-meet-their-moonship-space-photo-of-the-day-for-nov-27-2026",s:"space.com"},
+{k:"rocket",t:"VC Star / AOL · 1 Dec",h:"SpaceX schedules NROL-132 launch from Vandenberg on 4 December",p:"A Falcon 9 will carry National Reconnaissance Office satellites, with a window from 12:02 to 15:02 PT (21:02 to 00:02 in Italy) on Friday. It would be California's 81st launch of 2026. The booster is to land on the drone ship Of Course I Still Love You.",u:"https://www.aol.com/articles/spacex-plans-1-rocket-launch-140130000.html",s:"aol.com"}
+],
+biz:[
+{k:"sat",t:"Reuters · 2 Dec",h:"Thales Alenia Space and Cisco team up on AI computing in orbit",p:"The partners plan what they call Europe's first in-orbit computing infrastructure, with initial capability by 2030 and full operation in the early 2030s. Thales Alenia Space is talking to cloud providers, satellite operators and defence ministries. BCG estimates space computing could be a $240–320 billion yearly market by 2040.",u:"https://mix929.com/2026/12/02/thales-alenia-space-cisco-announce-orbit-ai-partnership/",s:"Reuters via mix929.com",top:1},
+{k:"policy",t:"CASRAI · 1 Dec",h:"ESA ministers prepare for 15 December Rome vote on human spaceflight",p:"Ministers will vote on €280 million of preparatory work toward a roughly €10 billion, ten-year European autonomous human spaceflight programme. The money would be redirected from paused Gateway and Mars Sample Return work, with full subscriptions deferred to 2028. Josef Aschbacher argues buying foreign crew seats would cost about €5 billion over a decade.",u:"https://casrai.org/news/esa-intermediate-ministerial-rome-10-billion-human-spaceflight-2026",s:"casrai.org"},
+{k:"station",t:"European Spaceflight · 26 Nov",h:"Thales Alenia Space to set up a dedicated company for cargo return",p:"If its proposal under ESA's ALADDIN programme succeeds, Thales Alenia Space plans a separate company with private investors to run a station cargo service. ESA was expected to finish evaluating the bid by the end of November. The Exploration Company already won up to €760 million under ALADDIN in September.",u:"https://europeanspaceflight.com/thales-alenia-space-to-establish-dedicated-company-for-cargo-return-services/",s:"europeanspaceflight.com"},
+{k:"earth",t:"Thales Alenia Space · 23 Nov",h:"Over €240 million for Sentinel-3NG Topography altimeters",p:"Thales Alenia Space signed with OHB to build, for ESA, the altimeters of the first Copernicus Sentinel-3 Next Generation Topography satellite. They include a nadir SAR altimeter and the wide-swath interferometric SAOOH. The mission continues radar altimetry of oceans, ice and inland water.",u:"https://www.thalesaleniaspace.com/en/press-releases/copernicus-sentinel-3ng-topography-thales-alenia-space-forefront-europes-next",s:"thalesaleniaspace.com"}
+]};
+const M={it:["LARES 2","IRIDE","Hera","Smart Space Pact","Ariane 6","Voyager 1"],sci:["BepiColombo","Hera","Euclid","Gaia","Sentinel-5P","LUPEX","BridgeRNA"],fly:["Shenzhou-24","Cygnus XL","Ariane 6","Artemis III","NROL-132"],biz:["Thales Alenia Space","ESA","ALADDIN","Sentinel-3NG"]};
+for(const k in M)N[k].forEach((n,i)=>n.m=M[k][i]);
+const IMG={"it": ["https://www.asi.it/wp-content/uploads/2026/12/lares-asi.jpg", "https://www.astrospace.it/wp-content/uploads/2026/11/IRIDE-sar.jpeg", "https://www.asi.it/wp-content/uploads/2026/11/cosmo-hera-sito.jpg", "https://www.asi.it/wp-content/uploads/2026/11/ITALY-1920-x-1080.jpg", "https://www.websim.it/static/upload/v26/topic/aerospaziale-3.jpg", "https://www.astrospace.it/wp-content/uploads/2024/10/Voyager-1.png"], "sci": ["https://media.esa.int/global/public/common/image/2026/11/402726/image-thumb__402726__social_share/bepicolombo-mercury-orbit-insertion-020.3b458e55.jpg", "https://media.esa.int/global/public/common/misc/2026/11/402774/image-thumb__402774__social_share/hera-afc-dimorphos-crater-261107crop.b92d07c6.jpg", "https://media.esa.int/global/public/common/image/2026/11/402420/image-thumb__402420__social_share/j1504-6252-euclid-press-master-16bit-jpg.f3fae437.jpg", "https://media.esa.int/global/public/common/misc/2026/11/402750/image-thumb__402750__social_share/gaia-artist-impression-science-int.ac450c36.jpg", "https://media.esa.int/global/public/on-demand/image/2026/11/402797/image-thumb__402797__social_share/ozone2026.66592890.jpg", "https://i.cdn.newsbytesapp.com/images/l144_23751795706121.jpg", "https://assets.science.nasa.gov/content/dam/science/cds/ai-for-science/Bridge-video-still.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg"], "fly": ["", "https://www.nasa.gov/wp-content/uploads/2026/11/blog-cygnusxl-ng25-112926.jpg", "https://cnes.fr/sites/default/files/2026-04/ariane-6-a64-va267-P103031.jpg", "https://cdn.mos.cms.futurecdn.net/5kzoKptxXxBsrwhMS9JAeA-1920-80.jpg", "https://hermes.media.static.aol.com/media/2026/12/01/5f58144e-e05d-35f2-a63b-385ffeca12d6/b96a956d-22e9-4e53-b182-0f7d3e274768.jpg"], "biz": ["https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/02/2026-12-02T063313Z_1_LYNXMPEMB10FW_RTROPTP_3_LUMIBIRD-M-A-THALES.JPG", "https://objectstorage.us-ashburn-1.oraclecloud.com/n/ido7qwlr5kaw/b/casrai-news-images/o/esa-intermediate-ministerial-rome-10-billion-human-spaceflight-2026-fbc3.jpg", "https://europeanspaceflight.com/wp-content/uploads/2026/11/Thales-Alenia-Space-to-Establish-Dedicated-Company-for-Cargo-Return-Services.webp", "https://tas-static.thalesaleniaspace.com/cms/public/styles/1920x1200/public/thales_images/sentinel-3-ng-topographycohb.jpg.webp?VersionId=3ZEBPlLMMMH9AJH4zsdGIKdVUTR4qlSH&h=854a7be2&itok=YcVysDgG"]};
+for(const k in IMG)N[k].forEach((n,i)=>n.img=IMG[k][i]||"");
+const hi=(h,m)=>{const e=esc(h),q=esc(m);const i=e.indexOf(q);return i<0?e:e.slice(0,i)+'<mark class="m">'+q+'</mark>'+e.slice(i+q.length)};
+const L={science:"Scienza",sat:"Satelliti",asteroid:"Asteroidi",policy:"Politica",rocket:"Lanci",probe:"Sonde",planet:"Pianeti",galaxy:"Universo",earth:"Terra",moon:"Luna",station:"Stazioni"};
+const LE={science:"Science",sat:"Satellites",asteroid:"Asteroids",policy:"Policy",rocket:"Launch",probe:"Probes",planet:"Planets",galaxy:"Deep space",earth:"Earth",moon:"Moon",station:"Stations"};
+const art={
+rocket:'<path d="M200 18c20 18 26 46 22 78h-44c-4-32 2-60 22-78z" fill="#eef5ff"/><path d="M200 18c20 18 26 46 22 78h-22z" fill="#c9d9ea"/><circle cx="200" cy="52" r="7" fill="#8fd3ff"/><path d="M178 80l-14 20h14zM222 80l14 20h-14z" fill="#ff5c8a"/><path d="M186 98q14 30 28 0z" fill="#ffb15c"/>',
+sat:'<rect x="186" y="44" width="28" height="32" rx="3" fill="#eef5ff"/><rect x="120" y="50" width="58" height="20" fill="#8fd3ff"/><rect x="222" y="50" width="58" height="20" fill="#8fd3ff"/><path d="M120 60h58M222 60h58" stroke="#0a2540" stroke-width="2"/><path d="M200 44v-14" stroke="#eef5ff" stroke-width="3"/><circle cx="200" cy="26" r="5" fill="#ff5c8a"/>',
+asteroid:'<path d="M150 70c0-24 22-40 44-36 20 4 30 18 28 36-2 22-24 32-44 30-18-2-28-12-28-30z" fill="#b9a690"/><path d="M168 86c10 8 30 10 44 2-6 10-20 14-34 12-6-2-10-8-10-14z" fill="#8a7763"/><ellipse cx="186" cy="60" rx="9" ry="6" fill="#8a7763"/><circle cx="262" cy="44" r="12" fill="#a48f78"/><path d="M90 104l60-30" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="6 5"/>',
+policy:'<rect x="150" y="30" width="100" height="70" rx="6" fill="#eef5ff"/><path d="M166 50h68M166 64h68M166 78h44" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="238" cy="86" r="14" fill="#ff5c8a"/>',
+probe:'<circle cx="200" cy="60" r="26" fill="none" stroke="#eef5ff" stroke-width="6"/><path d="M200 60l34-30" stroke="#eef5ff" stroke-width="4"/><rect x="190" y="70" width="20" height="16" fill="#c9d9ea"/><path d="M200 86l-50 20M200 86l50 20" stroke="#8fd3ff" stroke-width="3"/>',
+planet:'<circle cx="200" cy="64" r="34" fill="#b8b0a6"/><path d="M168 74a34 34 0 0 0 64 0" fill="#8f877e"/><ellipse cx="200" cy="64" rx="80" ry="20" fill="none" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="4 6"/><circle cx="276" cy="58" r="5" fill="#ff5c8a"/>',
+galaxy:'<ellipse cx="200" cy="62" rx="78" ry="22" fill="#8fd3ff" opacity=".25"/><ellipse cx="200" cy="62" rx="46" ry="13" fill="#8fd3ff" opacity=".5"/><circle cx="200" cy="62" r="10" fill="#fff"/><circle cx="290" cy="34" r="4" fill="#ff5c8a"/>',
+earth:'<circle cx="200" cy="62" r="40" fill="#2a7fd1"/><path d="M174 40c10 6 6 16 18 18s6 18 20 20c-14 10-36 4-44-10s-4-24 6-28zM222 34c8 4 16 14 14 22-8-2-14-10-14-22z" fill="#57b36b"/><circle cx="200" cy="62" r="40" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".6"/>',
+moon:'<circle cx="200" cy="64" r="38" fill="#d9d4cc"/><circle cx="186" cy="52" r="8" fill="#bdb6ab"/><circle cx="214" cy="76" r="11" fill="#bdb6ab"/><circle cx="208" cy="46" r="4" fill="#bdb6ab"/><path d="M168 92a38 38 0 0 0 64 0" fill="#bdb6ab"/>',
+station:'<rect x="170" y="54" width="60" height="16" rx="6" fill="#eef5ff"/><rect x="194" y="40" width="12" height="44" fill="#c9d9ea"/><rect x="110" y="44" width="54" height="36" fill="#8fd3ff"/><rect x="236" y="44" width="54" height="36" fill="#8fd3ff"/><path d="M137 44v36M263 44v36" stroke="#0a2540" stroke-width="2"/><circle cx="244" cy="96" r="6" fill="#ff5c8a"/>',
+science:'<ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3"/><ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3" transform="rotate(60 200 62)"/><ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3" transform="rotate(-60 200 62)"/><circle cx="200" cy="62" r="10" fill="#ff5c8a"/>'};
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=n=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*400).toFixed(1)}" cy="${(r()*120).toFixed(1)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`;return s};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const card=(n,it,i)=>`<article class="card${n.top?' top':''}" data-i="${i}"><div class="pic"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stars(22)}${art[n.k]}</svg>${n.img?`<img class="ph" src="${esc(n.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="mis">${esc(n.m)}</span><span class="tag">${esc((it?L:LE)[n.k])}</span></div><div class="body"><div class="meta">${esc(n.t)}</div><h3>${hi(n.h,n.m)}</h3><p>${esc(n.p)}</p><span class="more">${it?"Tocca per leggere tutto":"Tap to read in full"}</span><div class="src"><a href="${esc(n.u)}" target="_blank" rel="noopener">${it?'Leggi su ':'Read on '}${esc(n.s)} →</a></div></div></article>`;
+const ALL=[];
+for(const [k,id] of [["it","g-it"],["sci","g-sci"],["fly","g-fly"],["biz","g-biz"]])document.getElementById(id).innerHTML=N[k].map(n=>{const it=k==="it";ALL.push([n,it]);return card(n,it,ALL.length-1)}).join('');
+const mq=matchMedia('(max-width:600px)');
+const reader=document.getElementById('reader'),closeB=document.getElementById('close');
+const shut=()=>{reader.hidden=true;closeB.hidden=true;document.body.style.overflow=''};
+closeB.addEventListener('click',shut);
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+document.querySelector('main').addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c||!mq.matches||e.target.closest('a'))return;
+  reader.innerHTML=ALL.map(([n,it],i)=>card(n,it,i).replace('<article class="card','<article class="slide card').replace('</article>',`<div class="hint">${i<ALL.length-1?(it?'Scorri giù per la prossima notizia ↓':'Scroll down for the next story ↓'):'Fine del dossier'}</div></article>`)).join('');
+  reader.querySelectorAll('.more').forEach(x=>x.remove());
+  reader.hidden=false;closeB.hidden=false;document.body.style.overflow='hidden';
+  reader.children[+c.dataset.i].scrollIntoView({block:'start'});
+});
+mq.addEventListener('change',()=>{if(!mq.matches)shut()});
+let sk='';for(let i=0;i<160;i++)sk+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*500).toFixed(0)}" r="${(r()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.15).toFixed(2)}"/>`;
+sk+='<ellipse cx="1180" cy="20" rx="260" ry="70" fill="none" stroke="#8fd3ff" stroke-opacity=".35" stroke-width="1.5" transform="rotate(-14 1180 20)"/><ellipse cx="1180" cy="20" rx="170" ry="44" fill="none" stroke="#8fd3ff" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="5 7" transform="rotate(-14 1180 20)"/><circle cx="1180" cy="20" r="22" fill="#b8b0a6" opacity=".9"/><circle cx="1080" cy="80" r="6" fill="#ff5c8a"/>';
+document.getElementById('sky').innerHTML=sk;
+}
+</script>
+
+</html>
