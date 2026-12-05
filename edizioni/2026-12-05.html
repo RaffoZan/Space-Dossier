@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dossier Spazio · 5 dicembre 2026</title>
+<meta name="description" content="Dossier settimanale di notizie spaziali: missioni, lanci e scienza.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a weekly briefing read on a Saturday morning
+   IDEA a mission-control night plate: dark sky, dated entries like a flight log
+   PICTURE a star field with the week's orbit arcs, then a calendar strip of the coming dates
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a for what matters
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT title and highlights over the sky band; calendar strip; sections of cards in 2-3 columns, 1 on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#07182c);--panel:light-dark(#ffffff,#0d2440);--ink:light-dark(#0a1d33,#eef5ff);--soft:light-dark(#4b5d73,#a9bdd4);--line:light-dark(#d6e0ec,#1d3a5c);--sky:#8fd3ff;--pink:#ff5c8a;--deep:#0a2540}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#eef5ff;position:relative;overflow:hidden}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.kicker{color:var(--sky);font-weight:600;margin:0 0 8px}
+h1{font-weight:300;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.lead{max-width:62ch;font-size:17px;color:#cfe3f7;margin:0}
+.lang{margin-top:14px;font-size:14px;color:#a9c4de}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 28px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(143,211,255,.25)}
+.day{display:grid;grid-template-columns:4.6em 1fr;gap:10px;align-items:baseline;padding:5px 0 5px 10px;border-left:3px solid rgba(143,211,255,.35);font-size:15px;line-height:1.35;color:#cfe3f7}
+.day b{font-weight:700;color:#fff;white-space:nowrap}
+.day.hot{border-left-color:var(--pink)}
+.day b.y{color:#ffd23f}
+.y{color:#ffd23f;font-weight:700}
+.calh{margin:22px 0 0;font-size:14px;color:var(--sky);font-weight:600}
+mark.m{background:light-dark(#ffe066,transparent);color:light-dark(#0a1d33,#ffd23f);font-weight:700;padding:0 2px;border-radius:2px}
+.mis{position:absolute;left:12px;top:10px;background:rgba(7,24,44,.85);color:#ffd23f;font-weight:700;font-size:13px;padding:3px 9px;border-radius:20px}
+#reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.slide{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.slide .pic{height:36dvh;flex:none}
+.slide .body{padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));gap:10px}
+.slide h3{font-size:24px;line-height:1.2;margin:0}
+.slide p{font-size:17px;margin:0}
+.slide .src a{display:inline-block;margin-top:6px;padding:10px 14px;border:1px solid currentColor;border-radius:8px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+#close{position:fixed;z-index:21;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:22px;border:0;background:rgba(7,24,44,.85);color:#fff;font-size:22px}
+@media(max-width:600px){.card{cursor:pointer}.card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.more{display:block}}
+.more{display:none;font-size:13px;color:var(--soft)}
+.card.slide{border-radius:0;border:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+@media(max-width:600px){.slide p{display:block;-webkit-line-clamp:unset;overflow:visible}}
+h2{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:120px;background:var(--deep);position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.pic img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic{height:170px}
+.slide .pic{height:40dvh}
+.pic .tag{position:absolute;left:12px;bottom:10px;background:rgba(7,24,44,.8);color:#fff;font-size:13px;padding:3px 9px;border-radius:20px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font-size:13px;color:var(--soft)}
+.card h3{font-size:19px;line-height:1.25;margin:0;letter-spacing:-.01em}
+.card p{margin:0;font-size:15.5px}
+.src{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600}
+.src a{color:light-dark(#c2185b,var(--pink));text-decoration:none}
+.src a:hover{text-decoration:underline}
+.top{border-color:var(--pink)}
+.it .pic{border-top:5px solid;border-image:linear-gradient(90deg,#0b8a46 0 33%,#ffffff 33% 67%,#c8102e 67%) 1}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){h2{font-size:26px}.pic{height:96px}}
+</style>
+
+<header class="hero band">
+<svg class="sky" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sky"></svg>
+<div class="wrap">
+<p class="kicker">Dossier spaziale settimanale · sabato 5 dicembre 2026</p>
+<h1>Settimana 2 – 5 dicembre 2026</h1>
+<p class="lead"><b class="y">Gaia</b> pubblica la mappa più grande mai fatta della Galassia, <b class="y">Europa Clipper</b> sfiora la Terra per l'ultima spinta verso Giove, l'ESA prepara la richiesta di 260 milioni per il volo umano europeo da votare a Roma e altri sei satelliti <b class="y">IRIDE</b> entrano in servizio.</p>
+<p class="lang">Notizie da fonti italiane riassunte in italiano; fonti estere in inglese. Ogni scheda porta all'articolo originale.</p>
+<p class="calh">Prossimi appuntamenti</p>
+<div class="cal" aria-label="Prossimi appuntamenti">
+<div class="day"><b>5 dic</b><span><b class="y">NROL-132</b> su Falcon 9 da Vandenberg (rinviato da venerdì)</span></div>
+<div class="day"><b>9–10 dic</b><span><b class="y">BepiColombo</b>: separazione di MPO e Mio attorno a Mercurio</span></div>
+<div class="day"><b>dicembre</b><span><b class="y">Hera</b> si avvicina a circa 13 km da Dimorphos</span></div>
+<div class="day hot"><b>15 dic</b><span><b class="y">Ministeriale ESA</b> a Roma: voto sui 260 milioni</span></div>
+<div class="day"><b>17 dic</b><span>Prossimo volo <b class="y">Ariane 6</b></span></div>
+<div class="day hot"><b>30–31 dic</b><span><b class="y">Vega C</b> lancia i primi 6 SAR di <b class="y">IRIDE</b></span></div>
+</div>
+</div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+<h2>Italia</h2>
+<p class="sub">ASI, industria italiana e testate di settore italiane.</p>
+<div class="grid it" id="g-it"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Exploration &amp; science</h2>
+<p class="sub">Planetary missions, astronomy and Earth observation.</p>
+<div class="grid" id="g-sci"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Launches &amp; human spaceflight</h2>
+<p class="sub">Rockets that flew this week and crews in orbit.</p>
+<div class="grid" id="g-fly"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Industry &amp; policy</h2>
+<p class="sub">Contracts, companies and the budget decisions ahead.</p>
+<div class="grid" id="g-biz"></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+Fonti consultate: NASA, ESA, Space.com, European Spaceflight, AstroSpace.it, MPIA. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Prossima edizione: sabato 12 dicembre, ore 10.<br>Edizioni precedenti: <a href="2026-12-02.html">2 dicembre 2026</a>
+</div></footer>
+</main>
+<div id="reader" hidden role="dialog" aria-label="Lettura notizie"></div>
+<button id="close" hidden aria-label="Chiudi">✕</button>
+
+<script>
+{
+const N={
+"it": [
+{
+"k": "sat",
+"t": "AstroSpace.it · 3 dic",
+"h": "Altri sei satelliti HEO della costellazione IRIDE sono operativi",
+"p": "Sei satelliti ottici HEO costruiti da Argotec a Torino hanno completato le verifiche in orbita e sono operativi dall'1 dicembre: ora i HEO in servizio sono 14 sui 25 previsti. Pesano circa 70 kg e sono stati lanciati con Falcon 9. IRIDE è dell'ASI, finanziata dal PNRR, ed è in fase operativa dal luglio 2026, con dati per ora destinati alla pubblica amministrazione.",
+"u": "https://www.astrospace.it/2026/12/03/altri-sei-satelliti-heo-della-costellazione-italiana-iride-sono-diventati-operativi/",
+"s": "astrospace.it",
+"top": 1
+},
+{
+"k": "policy",
+"t": "AstroSpace.it · 4 dic",
+"h": "A Roma l'ESA chiederà 260 milioni per il volo umano europeo e la Luna",
+"p": "Il 15 dicembre l'ESA chiederà agli Stati membri di riallocare 260 milioni: 100 per un sistema europeo di volo umano, 100 per una missione lunare robotica con un lander di ispace e 60 per accelerare i moduli di servizio di Orion. I fondi arrivano soprattutto da programmi fermati dalle scelte americane, come Mars Sample Return e Gateway. Il sistema di volo umano costerebbe circa 9 miliardi, con l'obiettivo di lanciare astronauti dall'Europa entro il 2036.",
+"u": "https://www.astrospace.it/2026/12/04/esa-260-milioni-volo-umano-europeo/",
+"s": "astrospace.it"
+},
+{
+"k": "rocket",
+"t": "AstroSpace.it · 3 dic",
+"h": "Amazon compra altri 120 lanci del New Glenn per Amazon Leo",
+"p": "Amazon ha acquistato da Blue Origin altri 120 lanci per la seconda generazione di Amazon Leo e per il servizio direct-to-device, a partire dal 2029. Cinquanta useranno il New Glenn attuale e settanta la nuova versione più grande 9×4, di cui Amazon è il primo cliente. Il New Glenn non vola da aprile e dovrebbe tornare in volo a gennaio 2027.",
+"u": "https://www.astrospace.it/2026/12/03/amazon-ha-acquistato-altri-120-lanci-del-new-glenn-per-la-seconda-generazione-di-amazon-leo/",
+"s": "astrospace.it"
+},
+{
+"k": "sat",
+"t": "AstroSpace.it · 2 dic",
+"h": "SpaceX farà rientrare circa 1000 satelliti Starlink",
+"p": "L'1 dicembre SpaceX ha annunciato il rientro controllato di circa mille Starlink che non rispettano un nuovo criterio di sicurezza: il contatto continuo con le stazioni a terra. Non ha detto quali satelliti né con che tempi, e i rientri avverranno a scaglioni sopra l'oceano aperto. A gennaio SpaceX aveva già iniziato ad abbassare oltre 4400 satelliti da circa 550 a 480 km.",
+"u": "https://www.astrospace.it/2026/12/02/spacex-fara-rientrare-in-atmosfera-circa-1000-satelliti-starlink-per-nuove-regole-di-sicurezza/",
+"s": "astrospace.it"
+}
+],
+"sci": [
+{
+"k": "galaxy",
+"t": "ESA · 2 Dec",
+"h": "Gaia unveils two-billion-star map of our galaxy and beyond",
+"p": "Gaia Data Release 4 covers 66 months of observations: about 1.5 trillion measurements of 2.8 billion objects, around 400 TB. It includes thousands of candidate exoplanets and 23 new dormant black holes, among them the most massive known (about 37 Suns) and the closest, some 650 light-years away. The next release, DR5, is not expected before the end of 2030.",
+"u": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+"s": "esa.int",
+"top": 1
+},
+{
+"k": "probe",
+"t": "NASA · 3 Dec",
+"h": "Europa Clipper completes its Earth gravity assist",
+"p": "At 15:14 EST on 3 December the spacecraft passed about 3,228 km above Earth and is operating normally. The team used the flyby to calibrate its science instruments, with results due in the coming days. Europa Clipper remains on track to reach Jupiter's moon Europa in 2030.",
+"u": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/",
+"s": "science.nasa.gov"
+},
+{
+"k": "planet",
+"t": "ESA · 4 Dec",
+"h": "BepiColombo orbiters to separate on 9–10 December",
+"p": "On the night of 9 December ESA's MPO and JAXA's Mio will split, making BepiColombo the first mission with two spacecraft orbiting Mercury at once. Separation uses cut wires and a spring mechanism after weeks of manoeuvres closer to the planet. ESA will confirm success at a press briefing on 10 December at 10:00 CET.",
+"u": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december",
+"s": "esa.int"
+},
+{
+"k": "asteroid",
+"t": "ESA · 3 Dec",
+"h": "Hera's asteroid shows its crater face",
+"p": "A new Hera image shows the DART impact crater on Dimorphos picked out in shadow. The shading highlights the raised rim and a puzzling feature inside, possibly an elongated boulder. Hera moves closer next week and plans to release two CubeSats in January 2027.",
+"u": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2",
+"s": "esa.int"
+},
+{
+"k": "earth",
+"t": "NASA · 2 Dec",
+"h": "SWOT captures El Niño's Kelvin waves off California",
+"p": "SWOT data show a Kelvin wave raised sea level by 30 to 40 cm along Southern California in November, raising high-tide flood risk. The visualisation traces several waves crossing the Pacific since April. NASA calls this the largest El Niño in more than 30 years of sea-level records, bigger than 1997 by every measure.",
+"u": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/",
+"s": "nasa.gov"
+},
+{
+"k": "earth",
+"t": "ESA · 2 Dec",
+"h": "Swarm unveils the impacts of different geomagnetic storms",
+"p": "A study of 278 storms using Swarm, GRACE and GRACE-FO identifies three storm types with different effects on the upper atmosphere. Shockwaves give the sharpest but shortest density spikes, coronal mass ejections heat it for longer, and fast solar-wind streams cause the longest disturbances. The results should improve satellite drag forecasts and collision-avoidance planning.",
+"u": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/swarm/swarm-unveils-the-impacts-of-different-geomagnetic-storms",
+"s": "esa.int"
+},
+{
+"k": "sat",
+"t": "NASA · 3 Dec",
+"h": "Team investigates communication issue with NASA's EZIE mission",
+"p": "NASA is trying to restore contact with one of the three EZIE CubeSats, silent since early October. The team believes it is in safe mode. The other two spacecraft keep operating and collecting data on Earth's auroral electrojets.",
+"u": "https://science.nasa.gov/blogs/ezie/2026/12/03/team-investigates-communication-issue-with-nasas-ezie-mission/",
+"s": "science.nasa.gov"
+}
+],
+"fly": [
+{
+"k": "rocket",
+"t": "Space.com · 4 Dec",
+"h": "SpaceX launches four radar satellites and a mystery spacecraft",
+"p": "A Falcon 9 lifted off from Cape Canaveral at 07:55 EST with two MDA and two ICEYE radar satellites plus a fifth payload called Rose (PECCY). The booster landed back at the Cape and all five spacecraft deployed as planned. It was the 126th Falcon 9 flight of 2026.",
+"u": "https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-4-earth-observing-radar-satellites-and-1-mystery-spacecraft-to-orbit-from-florida-video",
+"s": "space.com",
+"top": 1
+},
+{
+"k": "station",
+"t": "NASA · 2 Dec",
+"h": "Tons of new science unpacked aboard the ISS",
+"p": "Cygnus XL and Progress 97 reached the station within a week, delivering nearly nine tonnes of science and supplies. The crew activated new studies on wound healing and bioprinted liver tissue. Cosmonauts kept unloading Progress while maintaining the power system and batteries.",
+"u": "https://www.nasa.gov/blogs/spacestation/2026/12/02/tons-of-new-science-and-supplies-unpacked-and-activated-aboard-station/",
+"s": "nasa.gov"
+}
+],
+"biz": [
+{
+"k": "rocket",
+"t": "European Spaceflight · 3 Dec",
+"h": "European crew launch could require a second Ariane 6 pad",
+"p": "ESA provisionally puts a European crew launch capability at €9 billion, aiming to be operational in 2036. If Ariane 6 is chosen in 2031, a second launch pad may be needed, and €100 million of the proposed €260 million would fund preparatory work with three industrial teams. A go-ahead is expected at the 2028 ministerial.",
+"u": "https://europeanspaceflight.com/european-crew-launch-capability-could-require-second-ariane-6-launch-pad/",
+"s": "europeanspaceflight.com",
+"top": 1
+},
+{
+"k": "rocket",
+"t": "European Spaceflight · 2 Dec",
+"h": "Portugal moves ahead with a second launch site on Santa Maria",
+"p": "Portugal plans a €15 million dual-use Air Force launch facility in the Azores, with land bought by year-end and first launches possibly in 2027. The commercial Atlantic Spaceport Consortium says it could leave the island if the Air Force competes for its clients. Local legislators have questioned the project's lack of transparency.",
+"u": "https://europeanspaceflight.com/portugal-moves-ahead-with-plans-for-second-launch-site-on-santa-maria/",
+"s": "europeanspaceflight.com"
+},
+{
+"k": "sat",
+"t": "European Spaceflight · 4 Dec",
+"h": "Spain awards Hisdesat €2.48 million military imagery contract",
+"p": "Spain's defence ministry signed the first €2.48 million order under a €7.44 million framework running to 2028 for commercial high-resolution imagery. About 40% goes to Vantor, 30% to Airbus Pléiades Neo and 30% to others such as Planet, BlackSky and ICEYE. The ministry is not obliged to spend the full framework.",
+"u": "https://europeanspaceflight.com/spain-awards-hisdesat-e2-48-million-military-satellite-imagery-contract/",
+"s": "europeanspaceflight.com"
+}
+]
+};
+const M={"it": ["IRIDE", "ESA", "New Glenn", "Starlink"], "sci": ["Gaia", "Europa Clipper", "BepiColombo", "Hera", "SWOT", "Swarm", "EZIE"], "fly": ["SpaceX", "ISS"], "biz": ["Ariane 6", "Santa Maria", "Hisdesat"]};
+for(const k in M)N[k].forEach((n,i)=>n.m=M[k][i]);
+const IMG={"it": ["https://www.astrospace.it/wp-content/uploads/2026/12/Original-IRIDE-product-credit-ASI_1-dimensioni-grandi.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/11/LE04.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/HYm-bueX0AAXqA--scaled.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/5dL3xQGKEDTxX4RCTy3q8f-1200-80.jpg"], "sci": ["https://media.esa.int/global/public/common/image/2026/11/402784/image-thumb__402784__social_share/gaia-dr4-rgb-cartesian-2000x1000.5eca8c7c.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/spacecraft-illustrations/Europa-Clipper-Earth-Flyby-Complete-16x9.jpg?w=1024&h=576&fit=clip", "https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/03/separation_of_mercury_magnetospheric_orbiter4/17405666-2-eng-GB/208298/image-thumb__208298__social_share/Separation_of_Mercury_Magnetospheric_Orbiter.fe01b98c.jpg", "https://media.esa.int/global/public/common/misc/2026/12/402940/image-thumb__402940__social_share/shadow-dimorphos.e0eaeacc.jpg", "https://www.nasa.gov/wp-content/uploads/2026/12/swot-el-nino-kelvin-wave-animation-thumbnail.jpg", "https://media.esa.int/global/public/on-demand/image/2026/12/402913/image-thumb__402913__social_share/swarm-geomag-storms-1796136138.ff9d6c81.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a014500/a014542/2022_EZIE_Still.jpg?w=1024&fit=clip"], "fly": ["https://cdn.mos.cms.futurecdn.net/zfxtVidCDKCrpbtXLVBnoj-1870-80.png", "https://images-assets.nasa.gov/image/iss075e0281302/iss075e0281302~large.jpg"], "biz": ["https://europeanspaceflight.com/wp-content/uploads/2026/12/European-Crew-Launch-Capability-Could-Require-Second-Ariane-6-Launch-Pad.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Portugal-Moves-Ahead-With-Plans-for-Second-Launch-Site-on-Santa-Maria.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Spain-Awards-Hisdesat-E2.48-Million-Military-Satellite-Imagery-Contract.webp"]};
+for(const k in IMG)N[k].forEach((n,i)=>n.img=IMG[k][i]||"");
+const hi=(h,m)=>{const e=esc(h),q=esc(m);const i=e.indexOf(q);return i<0?e:e.slice(0,i)+'<mark class="m">'+q+'</mark>'+e.slice(i+q.length)};
+const L={science:"Scienza",sat:"Satelliti",asteroid:"Asteroidi",policy:"Politica",rocket:"Lanci",probe:"Sonde",planet:"Pianeti",galaxy:"Universo",earth:"Terra",moon:"Luna",station:"Stazioni"};
+const LE={science:"Science",sat:"Satellites",asteroid:"Asteroids",policy:"Policy",rocket:"Launch",probe:"Probes",planet:"Planets",galaxy:"Deep space",earth:"Earth",moon:"Moon",station:"Stations"};
+const art={
+rocket:'<path d="M200 18c20 18 26 46 22 78h-44c-4-32 2-60 22-78z" fill="#eef5ff"/><path d="M200 18c20 18 26 46 22 78h-22z" fill="#c9d9ea"/><circle cx="200" cy="52" r="7" fill="#8fd3ff"/><path d="M178 80l-14 20h14zM222 80l14 20h-14z" fill="#ff5c8a"/><path d="M186 98q14 30 28 0z" fill="#ffb15c"/>',
+sat:'<rect x="186" y="44" width="28" height="32" rx="3" fill="#eef5ff"/><rect x="120" y="50" width="58" height="20" fill="#8fd3ff"/><rect x="222" y="50" width="58" height="20" fill="#8fd3ff"/><path d="M120 60h58M222 60h58" stroke="#0a2540" stroke-width="2"/><path d="M200 44v-14" stroke="#eef5ff" stroke-width="3"/><circle cx="200" cy="26" r="5" fill="#ff5c8a"/>',
+asteroid:'<path d="M150 70c0-24 22-40 44-36 20 4 30 18 28 36-2 22-24 32-44 30-18-2-28-12-28-30z" fill="#b9a690"/><path d="M168 86c10 8 30 10 44 2-6 10-20 14-34 12-6-2-10-8-10-14z" fill="#8a7763"/><ellipse cx="186" cy="60" rx="9" ry="6" fill="#8a7763"/><circle cx="262" cy="44" r="12" fill="#a48f78"/><path d="M90 104l60-30" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="6 5"/>',
+policy:'<rect x="150" y="30" width="100" height="70" rx="6" fill="#eef5ff"/><path d="M166 50h68M166 64h68M166 78h44" stroke="#0a2540" stroke-width="5" stroke-linecap="round"/><circle cx="238" cy="86" r="14" fill="#ff5c8a"/>',
+probe:'<circle cx="200" cy="60" r="26" fill="none" stroke="#eef5ff" stroke-width="6"/><path d="M200 60l34-30" stroke="#eef5ff" stroke-width="4"/><rect x="190" y="70" width="20" height="16" fill="#c9d9ea"/><path d="M200 86l-50 20M200 86l50 20" stroke="#8fd3ff" stroke-width="3"/>',
+planet:'<circle cx="200" cy="64" r="34" fill="#b8b0a6"/><path d="M168 74a34 34 0 0 0 64 0" fill="#8f877e"/><ellipse cx="200" cy="64" rx="80" ry="20" fill="none" stroke="#8fd3ff" stroke-width="2" stroke-dasharray="4 6"/><circle cx="276" cy="58" r="5" fill="#ff5c8a"/>',
+galaxy:'<ellipse cx="200" cy="62" rx="78" ry="22" fill="#8fd3ff" opacity=".25"/><ellipse cx="200" cy="62" rx="46" ry="13" fill="#8fd3ff" opacity=".5"/><circle cx="200" cy="62" r="10" fill="#fff"/><circle cx="290" cy="34" r="4" fill="#ff5c8a"/>',
+earth:'<circle cx="200" cy="62" r="40" fill="#2a7fd1"/><path d="M174 40c10 6 6 16 18 18s6 18 20 20c-14 10-36 4-44-10s-4-24 6-28zM222 34c8 4 16 14 14 22-8-2-14-10-14-22z" fill="#57b36b"/><circle cx="200" cy="62" r="40" fill="none" stroke="#8fd3ff" stroke-width="3" opacity=".6"/>',
+moon:'<circle cx="200" cy="64" r="38" fill="#d9d4cc"/><circle cx="186" cy="52" r="8" fill="#bdb6ab"/><circle cx="214" cy="76" r="11" fill="#bdb6ab"/><circle cx="208" cy="46" r="4" fill="#bdb6ab"/><path d="M168 92a38 38 0 0 0 64 0" fill="#bdb6ab"/>',
+station:'<rect x="170" y="54" width="60" height="16" rx="6" fill="#eef5ff"/><rect x="194" y="40" width="12" height="44" fill="#c9d9ea"/><rect x="110" y="44" width="54" height="36" fill="#8fd3ff"/><rect x="236" y="44" width="54" height="36" fill="#8fd3ff"/><path d="M137 44v36M263 44v36" stroke="#0a2540" stroke-width="2"/><circle cx="244" cy="96" r="6" fill="#ff5c8a"/>',
+science:'<ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3"/><ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3" transform="rotate(60 200 62)"/><ellipse cx="200" cy="62" rx="60" ry="22" fill="none" stroke="#8fd3ff" stroke-width="3" transform="rotate(-60 200 62)"/><circle cx="200" cy="62" r="10" fill="#ff5c8a"/>'};
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const stars=n=>{let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*400).toFixed(1)}" cy="${(r()*120).toFixed(1)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`;return s};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const card=(n,it,i)=>`<article class="card${n.top?' top':''}" data-i="${i}"><div class="pic"><svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${stars(22)}${art[n.k]}</svg>${n.img?`<img class="ph" src="${esc(n.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="mis">${esc(n.m)}</span><span class="tag">${esc((it?L:LE)[n.k])}</span></div><div class="body"><div class="meta">${esc(n.t)}</div><h3>${hi(n.h,n.m)}</h3><p>${esc(n.p)}</p><span class="more">${it?"Tocca per leggere tutto":"Tap to read in full"}</span><div class="src"><a href="${esc(n.u)}" target="_blank" rel="noopener">${it?'Leggi su ':'Read on '}${esc(n.s)} →</a></div></div></article>`;
+const ALL=[];
+for(const [k,id] of [["it","g-it"],["sci","g-sci"],["fly","g-fly"],["biz","g-biz"]])document.getElementById(id).innerHTML=N[k].map(n=>{const it=k==="it";ALL.push([n,it]);return card(n,it,ALL.length-1)}).join('');
+const mq=matchMedia('(max-width:600px)');
+const reader=document.getElementById('reader'),closeB=document.getElementById('close');
+const shut=()=>{reader.hidden=true;closeB.hidden=true;document.body.style.overflow=''};
+closeB.addEventListener('click',shut);
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+document.querySelector('main').addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c||!mq.matches||e.target.closest('a'))return;
+  reader.innerHTML=ALL.map(([n,it],i)=>card(n,it,i).replace('<article class="card','<article class="slide card').replace('</article>',`<div class="hint">${i<ALL.length-1?(it?'Scorri giù per la prossima notizia ↓':'Scroll down for the next story ↓'):'Fine del dossier'}</div></article>`)).join('');
+  reader.querySelectorAll('.more').forEach(x=>x.remove());
+  reader.hidden=false;closeB.hidden=false;document.body.style.overflow='hidden';
+  reader.children[+c.dataset.i].scrollIntoView({block:'start'});
+});
+mq.addEventListener('change',()=>{if(!mq.matches)shut()});
+let sk='';for(let i=0;i<160;i++)sk+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*500).toFixed(0)}" r="${(r()*1.4+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.15).toFixed(2)}"/>`;
+sk+='<ellipse cx="1180" cy="20" rx="260" ry="70" fill="none" stroke="#8fd3ff" stroke-opacity=".35" stroke-width="1.5" transform="rotate(-14 1180 20)"/><ellipse cx="1180" cy="20" rx="170" ry="44" fill="none" stroke="#8fd3ff" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="5 7" transform="rotate(-14 1180 20)"/><circle cx="1180" cy="20" r="22" fill="#b8b0a6" opacity=".9"/><circle cx="1080" cy="80" r="6" fill="#ff5c8a"/>';
+document.getElementById('sky').innerHTML=sk;
+}
+</script>
+
+</html>
