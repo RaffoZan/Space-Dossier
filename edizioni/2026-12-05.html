@@ -120,7 +120,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap">
-Fonti consultate: NASA, ESA, Space.com, European Spaceflight, AstroSpace.it, MPIA. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Prossima edizione: sabato 12 dicembre, ore 10.<br>Edizioni precedenti: <a href="2026-12-02.html">2 dicembre 2026</a>
+Fonti consultate: NASA, ESA, ASI, Space.com, European Spaceflight, AstroSpace.it, MPIA. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Prossima edizione: sabato 12 dicembre, ore 10.<br>Edizioni precedenti: <a href="2026-12-02.html">2 dicembre 2026</a>
 </div></footer>
 </main>
 <div id="reader" hidden role="dialog" aria-label="Lettura notizie"></div>
@@ -138,6 +138,22 @@ const N={
 "u": "https://www.astrospace.it/2026/12/03/altri-sei-satelliti-heo-della-costellazione-italiana-iride-sono-diventati-operativi/",
 "s": "astrospace.it",
 "top": 1
+},
+{
+"k": "galaxy",
+"t": "ASI · 2 dic",
+"h": "Con Gaia la più grande mappa della Via Lattea: c'è anche l'Italia",
+"p": "Il quarto rilascio di dati di Gaia, con 66 mesi di osservazioni e 2,8 miliardi di oggetti, porta anche 23 nuovi buchi neri dormienti, il più massiccio da 37 masse solari. L'ASI sottolinea il contributo italiano di ASI e INAF, circa il 18% del lavoro. I dati sono stati elaborati anche nel centro DPCT di ALTEC a Torino.",
+"u": "https://www.asi.it/2026/12/con-gaia-la-piu-grande-mappa-della-via-lattea-quasi-tre-miliardi-di-oggetti-celesti-e-23-nuovi-buchi-neri/",
+"s": "asi.it"
+},
+{
+"k": "planet",
+"t": "ASI · 4 dic",
+"h": "Testata con successo una nuova generazione di rover",
+"p": "Ad ALTEC, a Torino, si sono conclusi i test di sviluppo di un nuovo rover a ruote e zampe e del suo centro di controllo, usando la struttura nata per ExoMars. Il progetto, finanziato dall'ASI, coinvolge IIT, Thales Alenia Space Italia, PMI e università. Nel 2027 è prevista una campagna di prova sull'Etna, su terreno simile a quello lunare o marziano.",
+"u": "https://www.asi.it/2026/12/messi-a-punto-una-nuova-generazione-di-rover/",
+"s": "asi.it"
 },
 {
 "k": "policy",
@@ -270,9 +286,9 @@ const N={
 }
 ]
 };
-const M={"it": ["IRIDE", "ESA", "New Glenn", "Starlink"], "sci": ["Gaia", "Europa Clipper", "BepiColombo", "Hera", "SWOT", "Swarm", "EZIE"], "fly": ["SpaceX", "ISS"], "biz": ["Ariane 6", "Santa Maria", "Hisdesat"]};
+const M={"it": ["IRIDE", "Gaia", "rover", "ESA", "New Glenn", "Starlink"], "sci": ["Gaia", "Europa Clipper", "BepiColombo", "Hera", "SWOT", "Swarm", "EZIE"], "fly": ["SpaceX", "ISS"], "biz": ["Ariane 6", "Santa Maria", "Hisdesat"]};
 for(const k in M)N[k].forEach((n,i)=>n.m=M[k][i]);
-const IMG={"it": ["https://www.astrospace.it/wp-content/uploads/2026/12/Original-IRIDE-product-credit-ASI_1-dimensioni-grandi.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/11/LE04.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/HYm-bueX0AAXqA--scaled.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/5dL3xQGKEDTxX4RCTy3q8f-1200-80.jpg"], "sci": ["https://media.esa.int/global/public/common/image/2026/11/402784/image-thumb__402784__social_share/gaia-dr4-rgb-cartesian-2000x1000.5eca8c7c.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/spacecraft-illustrations/Europa-Clipper-Earth-Flyby-Complete-16x9.jpg?w=1024&h=576&fit=clip", "https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/03/separation_of_mercury_magnetospheric_orbiter4/17405666-2-eng-GB/208298/image-thumb__208298__social_share/Separation_of_Mercury_Magnetospheric_Orbiter.fe01b98c.jpg", "https://media.esa.int/global/public/common/misc/2026/12/402940/image-thumb__402940__social_share/shadow-dimorphos.e0eaeacc.jpg", "https://www.nasa.gov/wp-content/uploads/2026/12/swot-el-nino-kelvin-wave-animation-thumbnail.jpg", "https://media.esa.int/global/public/on-demand/image/2026/12/402913/image-thumb__402913__social_share/swarm-geomag-storms-1796136138.ff9d6c81.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a014500/a014542/2022_EZIE_Still.jpg?w=1024&fit=clip"], "fly": ["https://cdn.mos.cms.futurecdn.net/zfxtVidCDKCrpbtXLVBnoj-1870-80.png", "https://images-assets.nasa.gov/image/iss075e0281302/iss075e0281302~large.jpg"], "biz": ["https://europeanspaceflight.com/wp-content/uploads/2026/12/European-Crew-Launch-Capability-Could-Require-Second-Ariane-6-Launch-Pad.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Portugal-Moves-Ahead-With-Plans-for-Second-Launch-Site-on-Santa-Maria.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Spain-Awards-Hisdesat-E2.48-Million-Military-Satellite-Imagery-Contract.webp"]};
+const IMG={"it": ["https://www.astrospace.it/wp-content/uploads/2026/12/Original-IRIDE-product-credit-ASI_1-dimensioni-grandi.jpeg", "https://www.asi.it/wp-content/uploads/2026/12/milkywayvisual-faceon-scaled.jpg", "https://www.asi.it/wp-content/uploads/2026/12/Rover-Etna-04-12-2026-.jpg", "https://www.astrospace.it/wp-content/uploads/2026/11/LE04.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/HYm-bueX0AAXqA--scaled.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/5dL3xQGKEDTxX4RCTy3q8f-1200-80.jpg"], "sci": ["https://media.esa.int/global/public/common/image/2026/11/402784/image-thumb__402784__social_share/gaia-dr4-rgb-cartesian-2000x1000.5eca8c7c.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/europa-clipper/spacecraft-illustrations/Europa-Clipper-Earth-Flyby-Complete-16x9.jpg?w=1024&h=576&fit=clip", "https://media.esa.int/legacy/web/images/esa_multimedia/images/2018/03/separation_of_mercury_magnetospheric_orbiter4/17405666-2-eng-GB/208298/image-thumb__208298__social_share/Separation_of_Mercury_Magnetospheric_Orbiter.fe01b98c.jpg", "https://media.esa.int/global/public/common/misc/2026/12/402940/image-thumb__402940__social_share/shadow-dimorphos.e0eaeacc.jpg", "https://www.nasa.gov/wp-content/uploads/2026/12/swot-el-nino-kelvin-wave-animation-thumbnail.jpg", "https://media.esa.int/global/public/on-demand/image/2026/12/402913/image-thumb__402913__social_share/swarm-geomag-storms-1796136138.ff9d6c81.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a014500/a014542/2022_EZIE_Still.jpg?w=1024&fit=clip"], "fly": ["https://cdn.mos.cms.futurecdn.net/zfxtVidCDKCrpbtXLVBnoj-1870-80.png", "https://images-assets.nasa.gov/image/iss075e0281302/iss075e0281302~large.jpg"], "biz": ["https://europeanspaceflight.com/wp-content/uploads/2026/12/European-Crew-Launch-Capability-Could-Require-Second-Ariane-6-Launch-Pad.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Portugal-Moves-Ahead-With-Plans-for-Second-Launch-Site-on-Santa-Maria.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Spain-Awards-Hisdesat-E2.48-Million-Military-Satellite-Imagery-Contract.webp"]};
 for(const k in IMG)N[k].forEach((n,i)=>n.img=IMG[k][i]||"");
 const hi=(h,m)=>{const e=esc(h),q=esc(m);const i=e.indexOf(q);return i<0?e:e.slice(0,i)+'<mark class="m">'+q+'</mark>'+e.slice(i+q.length)};
 const L={science:"Scienza",sat:"Satelliti",asteroid:"Asteroidi",policy:"Politica",rocket:"Lanci",probe:"Sonde",planet:"Pianeti",galaxy:"Universo",earth:"Terra",moon:"Luna",station:"Stazioni"};
