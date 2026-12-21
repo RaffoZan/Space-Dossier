@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dossier Spazio · 12 dicembre 2026</title>
+<title>Dossier Spazio · 21 dicembre 2026</title>
 <meta name="description" content="Dossier settimanale di notizie spaziali: missioni, lanci e scienza.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,18 +78,18 @@ footer{color:var(--soft);font-size:14px}
 <header class="hero band">
 <svg class="sky" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sky"></svg>
 <div class="wrap">
-<p class="kicker">Dossier spaziale settimanale · sabato 12 dicembre 2026</p>
-<h1>Settimana 5 – 12 dicembre 2026</h1>
-<p class="lead"><b class="y">BepiColombo</b> si divide in due sonde attorno a Mercurio, il telescopio <b class="y">Roman</b> mostra le sue prime immagini, <b class="y">Voyager 1</b> torna a parlare con la Terra e l'Italia firma con la NASA l'accordo per <b class="y">MPH</b>, il primo modulo abitativo lunare, che sarà costruito a Torino.</p>
+<p class="kicker">Dossier spaziale · lunedì 21 dicembre 2026</p>
+<h1>12 – 21 dicembre 2026</h1>
+<p class="lead">A Roma la <b class="y">Ministeriale ESA</b> avvia il percorso verso un mezzo europeo per astronauti, <b class="y">Webb</b> trova indizi delle prime stelle nella galassia <b class="y">Hebe</b>, <b class="y">Starship</b> Flight 16 si ferma per una perdita e il <b class="y">23 dicembre</b> Vega C porta in orbita i primi satelliti radar di <b class="y">IRIDE</b>.</p>
 <p class="lang">Notizie da fonti italiane riassunte in italiano; fonti estere in inglese. Ogni scheda porta all'articolo originale.</p>
 <p class="calh">Prossimi appuntamenti</p>
 <div class="cal" aria-label="Prossimi appuntamenti">
-<div class="day hot"><b>15 dic</b><span><b class="y">Ministeriale ESA</b> a Roma: voto sui 260 milioni per volo umano e Luna</span></div>
-<div class="day"><b>16 dic</b><span><b class="y">BepiColombo</b>: MPO sgancia lo scudo solare di Mio</span></div>
-<div class="day"><b>dal 16 dic</b><span><b class="y">Starship</b> Flight 16: prime finestre di lancio dal Texas</span></div>
-<div class="day"><b>17 dic</b><span>Prossimo volo <b class="y">Ariane 6</b></span></div>
+<div class="day"><b>21–22 dic</b><span><b class="y">Starship</b> Flight 16: nuovi tentativi (poi dal 4 gennaio)</span></div>
+<div class="day"><b>22 dic</b><span>Ore 01:36, <b class="y">Ariane 6</b> lancia il meteo <b class="y">MetOp-SG-B1</b></span></div>
+<div class="day hot"><b>23 dic</b><span>Ore 10:44, <b class="y">Vega C</b> VV31 lancia i primi 6 SAR di <b class="y">IRIDE</b></span></div>
 <div class="day"><b>dal 28 dic</b><span><b class="y">SLS Artemis III</b> sulla rampa 39B per il test di rifornimento</span></div>
-<div class="day hot"><b>30–31 dic</b><span><b class="y">Vega C</b> lancia i primi 6 SAR di <b class="y">IRIDE</b></span></div>
+<div class="day"><b>1 gen</b><span><b class="y">Roman</b> inizia le osservazioni scientifiche da L2</span></div>
+<div class="day"><b>gennaio</b><span><b class="y">Hera</b> rilascia i CubeSat; volo cargo <b class="y">Starliner-1</b>; aggiornamento su <b class="y">BepiColombo</b></span></div>
 </div>
 </div>
 </header>
@@ -120,7 +120,7 @@ footer{color:var(--soft);font-size:14px}
 </div></section>
 
 <footer class="band" style="padding-top:0"><div class="wrap">
-Fonti consultate: ESA, NASA, ASI, AstroSpace.it, Economia dello Spazio, Spaceflight Now, European Spaceflight, Fox Weather. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Prossima edizione: sabato 19 dicembre, ore 10.<br>Edizioni precedenti: <a href="edizioni/2026-12-05.html">5 dicembre 2026</a> · <a href="edizioni/2026-12-02.html">2 dicembre 2026</a>
+Fonti consultate: ESA, AstroSpace.it, Economia dello Spazio, Spaceflight Now, European Spaceflight. Immagini dagli articoli originali, di proprietà delle rispettive fonti; dove mancano, un disegno per tipo di notizia. Il dossier si aggiorna su richiesta.<br>Edizioni precedenti: <a href="edizioni/2026-12-12.html">12 dicembre 2026</a> · <a href="edizioni/2026-12-05.html">5 dicembre 2026</a> · <a href="edizioni/2026-12-02.html">2 dicembre 2026</a>
 </div></footer>
 </main>
 <div id="reader" hidden role="dialog" aria-label="Lettura notizie"></div>
@@ -131,156 +131,172 @@ Fonti consultate: ESA, NASA, ASI, AstroSpace.it, Economia dello Spazio, Spacefli
 const N={
 "it": [
 {
-"k": "station",
-"t": "AstroSpace.it · 9 dic",
-"h": "Italia e Stati Uniti firmano l'accordo per MPH, la prima casa degli astronauti sulla Luna",
-"p": "ASI e NASA hanno firmato l'8 dicembre a Washington l'accordo per sviluppare e usare il Multi-Purpose Habitation, il modulo abitativo pressurizzato che l'Italia costruirà per la Luna. Lo realizzerà Thales Alenia Space a Torino con la filiera italiana, progettato per almeno dieci anni di attività e non lanciato prima del 2033; la NASA curerà integrazione e lancio. Secondo il ministro Urso l'accordo conferma due astronauti italiani su future missioni NASA.",
-"u": "https://www.astrospace.it/2026/12/09/italia-e-stati-uniti-firmano-un-accordo-per-sviluppo-e-utilizzo-di-mph-la-prima-casa-degli-astronauti-sulla-luna/",
+"k": "policy",
+"t": "AstroSpace.it · 15 dic",
+"h": "Ministeriale ESA a Roma: via libera ai lavori per un mezzo europeo per astronauti",
+"p": "Il 15 dicembre a Roma i ministri dell'ESA hanno approvato la risoluzione \"Boosting European Space Exploration\". Dei 260 milioni di euro riassegnati, 100 vanno alle tecnologie per il trasporto di astronauti (con Ariane 6 come riferimento), 100 alle missioni robotiche lunari entro il 2030, tra cui due missioni gemelle con il Giappone, e 60 ai moduli di servizio Orion 7 e 8. Le decisioni definitive arriveranno alla Ministeriale del 2028, che si terrà in Italia; Adolfo Urso è stato confermato alla presidenza e Italia, Francia e Germania hanno proposto un dibattito sulla governance spaziale europea a inizio 2027.",
+"u": "https://www.astrospace.it/2026/12/15/esa-ministeriale-roma-risoluzione-volo-umano/",
 "s": "astrospace.it",
 "top": 1
 },
 {
+"k": "sat",
+"t": "AstroSpace.it · 15 dic",
+"h": "IRIDE, il 23 dicembre Vega C lancia i primi sei satelliti radar Nimbus SAR",
+"p": "Avio lancerà i primi sei satelliti radar della costellazione IRIDE il 23 dicembre alle 10:44 ora italiana con un Vega C da Kourou, nella missione VV31. I Nimbus SAR sono costruiti da Thales Alenia Space su una piattaforma modulare da circa 170 kg e portano un radar in banda X. È il primo lancio dedicato interamente a IRIDE e il primo gruppo di satelliti radar del programma.",
+"u": "https://www.astrospace.it/2026/12/15/vega-c-vv31-satelliti-radar-iride/",
+"s": "astrospace.it"
+},
+{
 "k": "planet",
-"t": "ASI · 10 dic",
-"h": "BepiColombo, due sonde in orbita attorno a Mercurio",
-"p": "Nella notte del 9 dicembre MPO (ESA) e Mio (JAXA) si sono separate: ora due orbiter lavorano attorno al pianeta, la prima volta per una missione a Mercurio. Le operazioni scientifiche partiranno ad aprile 2027, dopo che MPO avrà raggiunto la sua orbita scientifica a marzo. Quattro degli undici esperimenti di MPO sono guidati da ricercatori italiani, tra cui la camera SIMBIO-SYS, di cui è stata pubblicata la prima immagine.",
-"u": "https://www.asi.it/2026/12/bepicolombo-due-sonde-in-orbita-attorno-a-mercurio/",
-"s": "asi.it"
+"t": "AstroSpace.it · 18 dic",
+"h": "BepiColombo, lo scudo solare MOSIF è ancora attaccato all'orbiter europeo",
+"p": "Il 17 dicembre l'ESA aveva annunciato il distacco dello scudo MOSIF dal modulo MPO, ma il 18 ha corretto: la prima telemetria indicava la separazione, le analisi successive mostrano che lo scudo è ancora agganciato. La sonda è in sicurezza. Prima di decidere come procedere, la missione attraverserà una stagione di eclissi e la congiunzione solare; l'ESA promette un aggiornamento entro metà gennaio, e per ora l'arrivo in orbita scientifica resta previsto verso marzo 2027.",
+"u": "https://www.astrospace.it/2026/12/18/lo-scudo-solare-mosif-e-ancora-attaccato-allorbiter-europeo-di-bepicolombo/",
+"s": "astrospace.it"
+},
+{
+"k": "sat",
+"t": "AstroSpace.it · 17 dic",
+"h": "Thales Alenia Space studierà per l'ESA HERAS, comunicazioni sicure nell'Artico",
+"p": "Thales Alenia Space ha firmato con l'ESA un contratto per lo studio preliminare di HERAS, un sistema satellitare per comunicazioni sicure nell'Artico e nelle regioni polari, nel programma ARTES 4S e con il sostegno dell'ASI. HERAS userebbe satelliti in orbite molto ellittiche e inclinate per restare a lungo sopra le alte latitudini, affiancando IRIS² invece di sostituirla. La prima fase dello studio dura cinque mesi.",
+"u": "https://www.astrospace.it/2026/12/17/thales-alenia-space-costruira-per-lesa-heras-un-sistema-per-comunicazioni-sicure-nellartico/",
+"s": "astrospace.it"
 },
 {
 "k": "rocket",
-"t": "AstroSpace.it · 11 dic",
-"h": "Leonardo potrà salire fino al 29,9% di Avio, ma esclude un'OPA concorrente a quella di ICEYE",
-"p": "Il 10 dicembre il CdA di Leonardo ha approvato l'aumento della quota in Avio dal 18,04% fino al 29,9%, senza lanciare un'offerta concorrente. L'OPA di ICEYE, a 41 euro per azione, è condizionata al raggiungimento del 66,67% del capitale ed è stata depositata in Consob il 7 dicembre. Servono ancora autorizzazioni, tra cui il golden power, e l'11 dicembre il titolo Avio ha superato per la prima volta il prezzo d'offerta.",
-"u": "https://www.astrospace.it/2026/12/11/leonardo-avio-29-9-opa-iceye/",
+"t": "AstroSpace.it · 19 dic",
+"h": "Il CIRA completa i test del motore ibrido SSA 1 kN",
+"p": "Il CIRA ha concluso la campagna di 24 accensioni del motore ibrido a paraffina SSA 1 kN, svolta allo Space Propulsion Laboratory dell'Università Federico II di Napoli. Il prototipo da 1000 newton ha verificato la regolazione della spinta, la riaccensione e nuove soluzioni termiche con materiali più leggeri ed economici. Il CIRA non ha diffuso i dati prestazionali né una data per un volo.",
+"u": "https://www.astrospace.it/2026/12/19/cira-motore-ibrido-ssa-1kn-test/",
 "s": "astrospace.it"
 },
 {
-"k": "moon",
-"t": "AstroSpace.it · 10 dic",
-"h": "L'SLS di Artemis III andrà sulla rampa a fine dicembre per un test di rifornimento",
-"p": "La NASA porterà l'SLS sulla rampa 39B non prima del 28 dicembre in configurazione \"short stack\", cioè senza secondo stadio né Orion. Il test verificherà i nuovi giunti rapidi per idrogeno e ossigeno liquidi, pensati per ridurre le perdite che hanno complicato i lanci precedenti. Tra i quattro astronauti di Artemis III, che resterà in orbita terrestre, c'è l'italiano Luca Parmitano dell'ESA come pilota.",
-"u": "https://www.astrospace.it/2026/12/10/sls-artemis-iii-rampa-test-rifornimento/",
+"k": "galaxy",
+"t": "AstroSpace.it · 16 dic",
+"h": "LIGO, Virgo e KAGRA: 100 nuovi eventi di onde gravitazionali, 490 in totale",
+"p": "Il catalogo GWTC-6.0 aggiunge 100 eventi della campagna O4. Tra questi ci sono sette buchi neri molto massicci, probabilmente nati da fusioni precedenti, e due con spin negativo, forse formatisi in ammassi stellari. Il rivelatore italiano Virgo, a Cascina, ha aiutato a localizzare i segnali, dimezzando in quasi metà dei casi l'area di cielo da osservare.",
+"u": "https://www.astrospace.it/2026/12/16/ligo-virgo-e-kagra-aggiungono-100-nuovi-eventi-di-onde-gravitazionali-al-catalogo-in-totale-ora-sono-490/",
 "s": "astrospace.it"
+},
+{
+"k": "galaxy",
+"t": "Economia dello Spazio · 16 dic",
+"h": "INAF: un segnale radio dalla nana rossa GJ 725A, forse un esopianeta",
+"p": "Il radiotelescopio europeo LOFAR ha rilevato un insolito segnale radio transitorio dalla nana rossa GJ 725A, a 11,5 anni luce, nei dati della survey LoLSS a frequenze molto basse. Potrebbe nascere da un'interazione magnetica con un pianeta o dalle aurore di un gigante gassoso ancora sconosciuto. Il lavoro è guidato dall'INAF, che ha progettato la survey ed elaborato i dati.",
+"u": "https://www.economiadellospazio.it/inaf-segnale-radio-stella-esopianeta/",
+"s": "economiadellospazio.it"
 },
 {
 "k": "station",
-"t": "AstroSpace.it · 9 dic",
-"h": "Individuate le cause del drop test fallito di Space Rider, nuova prova nel 2027",
-"p": "L'indagine preliminare dell'ESA sul drop test del 6 ottobre a Salto di Quirra, in Sardegna, ha trovato tre cause per il distacco del parafoil. Pesano modelli numerici poco rappresentativi, condizioni di prova più dure del previsto e linee del parafoil non abbastanza robuste per carichi non uniformi. La prova sarà ripetuta nel 2027 e il primo volo su Vega C resta indicato per la prima metà del 2028.",
-"u": "https://www.astrospace.it/2026/12/09/space-rider-cause-drop-test-fallito/",
+"t": "AstroSpace.it · 16 dic",
+"h": "Starliner tornerà a volare a gennaio 2027, senza equipaggio",
+"p": "La NASA prepara Starliner-1, volo cargo verso la ISS previsto a gennaio 2027, il primo dopo il test con astronauti del 2024 segnato da perdite di elio e guasti ai propulsori. Servirà a verificare le modifiche alla gestione termica e ai propulsori del modulo di servizio; il primo volo operativo con equipaggio, Starliner-2, non è atteso prima del 2028. Poi la capsula dovrà passare al Vulcan, visto che restano solo sei Atlas V.",
+"u": "https://www.astrospace.it/2026/12/16/la-capsula-starliner-di-boeing-tornera-a-volare-a-gennaio-2027-senza-equipaggio/",
 "s": "astrospace.it"
 },
 {
 "k": "moon",
-"t": "Economia dello Spazio · 11 dic",
-"h": "La NASA cerca partner per progettare il primo reattore nucleare per la Luna",
-"p": "La NASA cerca aziende per progettare, sviluppare e testare LR-1, un piccolo reattore a fissione da 20 kilowatt per produrre elettricità sulla Luna. L'obiettivo è averlo pronto al lancio entro il 2030 e operativo in superficie per almeno cinque anni. Le proposte vanno presentate entro il 21 dicembre.",
-"u": "https://www.economiadellospazio.it/nasa-reattore-nucleare-luna/",
-"s": "economiadellospazio.it"
+"t": "AstroSpace.it · 18 dic",
+"h": "La Camera USA approva il NASA Authorization Act: Moon Base entro il 2030",
+"p": "La Camera dei Rappresentanti ha approvato il testo con 413 voti a favore e 10 contrari; ora passa al Senato. La legge non stanzia fondi ma raccomanda circa 26 miliardi di dollari per la NASA nel 2027, contro i 18,8 chiesti dalla Casa Bianca. Prevede astronauti americani sulla Luna nel 2028, i primi elementi di un avamposto lunare entro il 2030 e una presenza umana continua in orbita bassa almeno fino a settembre 2032.",
+"u": "https://www.astrospace.it/2026/12/18/nasa-authorization-act-2026-camera-usa-moon-base/",
+"s": "astrospace.it"
 }
 ],
 "sci": [
 {
 "k": "galaxy",
-"t": "ESA · 8 Dec",
-"h": "First images from Roman space telescope unveiled",
-"p": "NASA released the first seven images from the Nancy Grace Roman Space Telescope on 7 December at the AGU meeting, about three months after launch. They include the Carina Nebula, a Milky Way core mosaic of some 300 million stars, the Abell 3128 cluster, the Large Magellanic Cloud, Fornax A and the Orion Nebula, plus a coronagraph test on Beta Carinae. ESA supplied star trackers, batteries and coronagraph detectors; full science starts by 1 January 2027.",
-"u": "https://www.esa.int/articles/about-us/directorates/science/first-images-from-roman-space-telescope-unveiled",
+"t": "ESA · 18 Dec",
+"h": "Webb details some of the first stars to form, in the pristine galaxy Hebe",
+"p": "Webb observations of Hebe, seen when the Universe was 440 million years old, give the first direct evidence that pristine hydrogen-helium clouds stayed undisturbed for hundreds of millions of years before collapsing into stars. The galaxy likely hosts many first-generation (Population III) stars, possibly over 100 times the Sun's mass and born in clusters. Alternative explanations such as Wolf-Rayet stars or a small black hole were ruled out across three papers.",
+"u": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
 "s": "esa.int",
 "top": 1
 },
 {
-"k": "probe",
-"t": "NASA · 10 Dec",
-"h": "NASA's Voyager 1 sending data to Earth again",
-"p": "Voyager 1 resumed sending engineering data on 8 December after going quiet on 14 November, although its carrier signal never stopped. The team reset the flight data subsystem and corrected misconfigured state vectors, but is still looking for the root cause. Science data stays off while engineers confirm the spacecraft's health, now one light-day from Earth.",
-"u": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-"s": "science.nasa.gov"
-},
-{
 "k": "asteroid",
-"t": "ESA · 9 Dec",
-"h": "Deep space first: Hera asteroid mission learns to fly itself",
-"p": "Hera fired its thrusters to change course with no ground command, using its own cameras and autonomous navigation: a first for a European deep-space mission. Engineers confirmed the manoeuvre hours later at the next contact. New images from 27 km also show Dimorphos lined up in front of Didymos, and fully autonomous close approaches are planned from February 2027.",
-"u": "https://www.esa.int/articles/about-us/directorates/technology-engineering-and-quality/deep-space-first-hera-asteroid-mission-learns-to-fly-itself",
+"t": "ESA · 17 Dec",
+"h": "Hera closes in on Didymos and Dimorphos",
+"p": "ESA's planetary defence probe is now within about 17 km of Didymos and its 151 m moon Dimorphos; a 13 December image reaches about 1.7 m per pixel. Hera has started its detailed characterisation phase, flying 13 to 25 km from the asteroids in slow hyperbolic arcs with a thruster burn every few days. In January it is due to release two shoebox-sized CubeSats that will fly even closer.",
+"u": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
 "s": "esa.int"
-},
-{
-"k": "galaxy",
-"t": "NASA · 9 Dec",
-"h": "NASA's Chandra confirms record-breaking black hole pair",
-"p": "Chandra and VLT data show two supermassive black holes only about 570 light-years apart in MG B2016+112, seen when the universe was about 2 billion years old. Gravitational lensing made it possible to separate them, and each holds at least 10 million solar masses. The pair is not yet gravitationally bound.",
-"u": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
-"s": "science.nasa.gov"
-},
-{
-"k": "earth",
-"t": "NASA · 9 Dec",
-"h": "Europa Clipper snaps Earth images on way to Jupiter's icy moon",
-"p": "During its 3 December flyby, the E-THEMIS thermal camera imaged Earth in infrared at about 25 km per pixel, and a star tracker caught a crescent Earth. Astronomers also spotted the spacecraft with the Palomar Hale Telescope about 36 hours later. Europa Clipper will enter Jupiter orbit in April 2030.",
-"u": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/",
-"s": "nasa.gov"
 }
 ],
 "fly": [
 {
 "k": "rocket",
-"t": "Spaceflight Now · 7 Dec",
-"h": "Falcon 9 kicks off Eutelsat's OneWeb constellation renewal",
-"p": "A Falcon 9 launched 32 OneWeb satellites from Vandenberg, the first mission to renew Eutelsat's low Earth orbit constellation. The satellites were released in three waves over more than half an hour. The booster landed at Landing Zone 4, the 686th Falcon booster landing.",
-"u": "https://spaceflightnow.com/2026/12/07/live-coverage-spacex-falcon-9-launch-kicks-off-constellation-renewal-for-satellite-internet-rival-eutelsat/",
+"t": "Spaceflight Now · 20 Dec",
+"h": "Propellant-system leak scrubs Starship Flight 16",
+"p": "SpaceX called off the 20 December launch from Starbase, Texas, after a leak in the propellant system. Flight 16 aims to catch both Super Heavy Booster 23 and Ship 43, which would be the first full recovery of an orbital-class rocket, and to deploy 24 Starlink V3 satellites during a 22.5-hour mission. Backup dates are 21 and 22 December, then 4 January.",
+"u": "https://spaceflightnow.com/2026/12/20/live-coverage-spacex-attempts-full-rocket-recovery-with-starship-flight-16/",
 "s": "spaceflightnow.com",
 "top": 1
 },
 {
-"k": "rocket",
-"t": "Spaceflight Now · 5 Dec",
-"h": "SpaceX launches intelligence-gathering satellites for the NRO",
-"p": "After a one-day delay, a Falcon 9 launched NROL-132 from Vandenberg on 5 December and the NRO confirmed successful deployment. It was the fifth NRO mission of 2026 for its low Earth orbit constellation. The booster landed on the drone ship Of Course I Still Love You.",
-"u": "https://spaceflightnow.com/2026/12/05/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-nro/",
-"s": "spaceflightnow.com"
+"k": "earth",
+"t": "ESA · 20 Dec",
+"h": "MetOp-SG-B1 weather satellite now set for 22 December on Ariane 6",
+"p": "After a ground-system issue and then high-altitude winds, Ariane 6 is now due to launch MetOp-SG-B1 on 22 December at 01:36 CET from Kourou. Built by ESA for Eumetsat, it is the second of Europe's next-generation polar weather satellites and measures temperature, precipitation, clouds and winds for forecasting and climate research.",
+"u": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+"s": "esa.int"
 },
 {
 "k": "rocket",
-"t": "Fox Weather · 10 Dec",
-"h": "Starship Flight 16 countdown heats up for a December turnaround",
-"p": "SpaceX completed a full-duration static fire at Starbase, and airspace notices point to launch windows from 16 December. Booster 23 and Ship 43 are expected to carry Starlink V3 satellites and test recovery of both stages. It would be the fastest turnaround between Starship flights yet, about a month after Flight 15.",
-"u": "https://www.foxweather.com/earth-space/starship-flight-16-countdown-spacex-rapid-turnaround-texas-kalshi",
-"s": "foxweather.com"
-},
-{
-"k": "station",
-"t": "Spaceflight Now · 9 Dec",
-"h": "BioAstra reserves first astronaut seat on Starlab's space station",
-"p": "California nonprofit BioAstra has booked the first commercial astronaut seat on Starlab's planned station for a future long-duration flight, and will pick the crew member later. The price was not disclosed. NASA extended its Commercial LEO Destinations proposal deadline to 14 December, with awards targeted for spring 2027.",
-"u": "https://spaceflightnow.com/2026/12/09/california-nonprofit-bioastra-reserves-astronaut-seat-onboard-starlabs-space-station/",
-"s": "spaceflightnow.com"
+"t": "European Spaceflight · 15 Dec",
+"h": "Callisto reusable rocket demonstrator's first flight slips to 2028",
+"p": "CNES, DLR and JAXA are working towards a first flight of the Callisto demonstrator no earlier than April 2028. Three days earlier ESA confirmed that its own reusable demonstrator, Themis, will not fly in 2026 either.",
+"u": "https://europeanspaceflight.com/inaugural-flight-of-callisto-reusable-rocket-demonstrator-slips-to-2028/",
+"s": "europeanspaceflight.com"
 }
 ],
 "biz": [
 {
-"k": "sat",
-"t": "Spaceflight Now · 11 Dec",
-"h": "Amazon secures at least 70 launches on Relativity's unflown Terran R",
-"p": "Amazon has booked 28 Terran R launches, with up to at least 70 available, to deploy Amazon Leo satellites from 2028. Terran R has not flown yet; its debut is planned for 2027 from Cape Canaveral. The deal comes while Vulcan and New Glenn, two of Amazon's other rockets, are grounded.",
-"u": "https://spaceflightnow.com/2026/12/11/amazon-secures-at-least-70-launches-on-relativitys-unflown-terran-r-rocket/",
-"s": "spaceflightnow.com",
+"k": "moon",
+"t": "European Spaceflight · 18 Dec",
+"h": "ESA cancels Gateway's refuelling module and eyes a Moon-surface role for I-Hab",
+"p": "ESA has closed the €460.5 million contract with Thales Alenia Space for the Gateway refuelling module, keeping the key refuelling technologies in-house. It is studying how to reuse the habitation module already in development as a lunar-surface or low-orbit habitat, and the Lunar Link system for Moonlight. A final decision may wait until the 2028 Ministerial.",
+"u": "https://europeanspaceflight.com/esa-cancels-one-gateway-module-and-explores-lunar-surface-role-for-another/",
+"s": "europeanspaceflight.com",
 "top": 1
 },
 {
+"k": "policy",
+"t": "ESA · 17 Dec",
+"h": "ESA Council adopts a €7.9 billion budget for 2027",
+"p": "Meeting at ESRIN in Frascati on 16-17 December, the Council adopted 2027 budgets of €7.9 billion: €5.4 billion from member states, €1.8 billion from the EU and €0.7 billion from other sources. It also approved a new ESA centre in Warsaw, a fifth deep-space antenna at La Silla in Chile, and NASA extensions for JWST (to 2037), SOHO and Mars Express.",
+"u": "https://www.esa.int/articles/key-outcomes-of-the-353rd-esa-council-meeting",
+"s": "esa.int"
+},
+{
 "k": "rocket",
-"t": "European Spaceflight · 6 Dec",
-"h": "Launch of DLR's reusable rocket stage demonstrator slips to May 2027",
-"p": "Germany's DLR now targets May 2027 for ReFEx, previously expected before the end of 2026. The 3.5 m vehicle will be boosted to about 130 km by a sounding rocket from South Australia, then fly an autonomous descent. DLR says it is entering a final test round and gave no reason for the delay.",
-"u": "https://europeanspaceflight.com/launch-of-dlrs-reusable-rocket-stage-demonstrator-slips-to-may-2027/",
+"t": "European Spaceflight · 17 Dec",
+"h": "Italy's CONSOB pauses review of ICEYE's €2 billion Avio bid",
+"p": "CONSOB suspended its review and asked for more information, which could push publication of the offer into early 2027. Rome is also reviewing the deal under Golden Power rules, and Prime Minister Meloni said she backs European champions but not at the expense of strategic Italian companies. Italy and France are discussing the effects on Vega and Ariane, and ESA says it has a right to be involved.",
+"u": "https://europeanspaceflight.com/italian-regulator-suspends-review-of-iceyes-e2-billion-avio-takeover-bid/",
+"s": "europeanspaceflight.com"
+},
+{
+"k": "sat",
+"t": "European Spaceflight · 14 Dec",
+"h": "EU prepares 22-launch Ariane 6 contract for IRIS2",
+"p": "The European Commission has signed a letter of agreement with Arianespace for 22 Ariane 6 launches to deploy the IRIS2 secure-communications constellation; final contracts are still being negotiated. The 348-satellite network is due to launch in three phases between 2029 and 2032.",
+"u": "https://europeanspaceflight.com/eu-preparing-to-award-arianespace-22-launch-contract-for-iris2/",
+"s": "europeanspaceflight.com"
+},
+{
+"k": "rocket",
+"t": "European Spaceflight · 17 Dec",
+"h": "ArianeGroup replaces MaiaSpace CEO with the head of Arianespace",
+"p": "MaiaSpace chief executive Yohann Leroy has been replaced with immediate effect by Arianespace CEO David Cavaillolès, a sudden change at the ArianeGroup subsidiary developing a small reusable launcher.",
+"u": "https://europeanspaceflight.com/arianegroup-abruptly-replaces-maiaspace-ceo-with-head-of-arianespace/",
 "s": "europeanspaceflight.com"
 }
 ]
 };
-const M={"it": ["MPH", "BepiColombo", "Avio", "Artemis III", "Space Rider", "LR-1"], "sci": ["Roman", "Voyager 1", "Hera", "Chandra", "Europa Clipper"], "fly": ["OneWeb", "NROL-132", "Starship", "Starlab"], "biz": ["Terran R", "ReFEx"]};
+const M={"it": ["Ministeriale ESA", "IRIDE", "BepiColombo", "HERAS", "SSA 1 kN", "Virgo", "GJ 725A", "Starliner", "NASA Authorization Act"], "sci": ["Hebe", "Hera"], "fly": ["Starship", "MetOp-SG-B1", "Callisto"], "biz": ["Gateway", "ESA Council", "Avio", "IRIS2", "MaiaSpace"]};
 for(const k in M)N[k].forEach((n,i)=>n.m=M[k][i]);
-const IMG={"it": ["https://www.astrospace.it/wp-content/uploads/2026/03/MPH-Sol-lunaire-Light-scaled-1.jpg", "https://www.asi.it/wp-content/uploads/2026/12/Separation_of_Mercury_Magnetospheric_Orbiter-1.jpg", "https://www.astrospace.it/wp-content/uploads/2025/07/VegaC26july-scaled.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/sls-artemis-iii-short-stack-tanking-test-scaled.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/space-rider-indagine-drop-test-esa.jpg", "https://www.economiadellospazio.it/wp-content/uploads/2026/12/nasa-reattore-nucleare-luna.webp"], "sci": ["https://media.esa.int/global/public/on-demand/image/2026/12/402970/image-thumb__402970__social_share/carina-4k.1dab72c7.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/voyager/one-light-day/1LD-Voyager-One-Light-Day-Social-Graphics_Shine-Bright--Web-Hero-copy%202-thumbnail.jpg?w=1024&h=576&fit=clip", "https://media.esa.int/global/public/common/image/2026/12/403004/image-thumb__403004__social_share/hera-milani-gif-reverse.dc34fb59.jpg", "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/chandra/2026/doubleagn_illus_labeled.jpg?w=1024&h=682&fit=clip", "https://www.nasa.gov/wp-content/uploads/2026/12/1-pia26821-clipper-ethemis-16x9-1.jpg"], "fly": ["https://spaceflightnow.com/wp-content/uploads/2026/12/20261207_OneWeb_Launch_21-1.jpeg", "https://spaceflightnow.com/wp-content/uploads/2026/12/20261205_NROL-132_liftoff.jpeg", "https://images.foxweather.com/static.foxweather.com/www.foxweather.com/content/uploads/2026/12/1024/512/gettyimages-2305029841.jpg?ve=1&tl=1", "https://spaceflightnow.com/wp-content/uploads/2026/12/20261209_Starlab-External-Config-06.jpeg"], "biz": ["https://spaceflightnow.com/wp-content/uploads/2026/12/20261210_TerranR_Amazon_Hero_Render.png", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Launch-of-DLRs-Reusable-Rocket-Stage-Demonstrator-Slips-to-May-2027.webp"]};
+const IMG={"it": ["https://www.astrospace.it/wp-content/uploads/2026/12/103188-1-scaled.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/1796926186685.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/61QbldT2X7J9pDrm.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/heras-thales-alenia-space_e.briot_.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/12/motore-ibrido-ssa-1kn-cira-scaled.jpg", "https://www.astrospace.it/wp-content/uploads/2024/02/Onde-gravitazionali.jpeg", "https://www.economiadellospazio.it/wp-content/uploads/2026/12/inaf-segnale-radio-ricerca-esopianeti.jpg", "https://www.astrospace.it/wp-content/uploads/2026/12/HZlrQEZXEAE52_F.jpeg", "https://www.astrospace.it/wp-content/uploads/2026/11/moon-base-clps-2-rover-promise-nasa.jpg"], "sci": ["https://media.esa.int/global/public/common/image/2026/11/402477/image-thumb__402477__social_share/weic2623a.94be9160.jpg", "https://media.esa.int/global/public/common/misc/2026/12/403187/image-thumb__403187__social_share/ds9-dec17.adb90a16.jpg"], "fly": ["https://spaceflightnow.com/wp-content/uploads/2026/12/20261220_Starship_Flight-16_scrub.jpg", "https://media.esa.int/global/public/on-demand/image/2026/12/403081/image-thumb__403081__social_share/metop-sg-b1-a6-fairing-1797000407.28763859.jpg", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Inaugural-Flight-of-Callisto-Reusable-Rocket-Demonstrator-Slips-to-2028.webp"], "biz": ["https://europeanspaceflight.com/wp-content/uploads/2026/12/ESA-Cancels-One-Gateway-Module-and-Explores-Lunar-Surface-Role-for-Another.webp", "https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/11/europe_seen_by_ers_satellite/16486928-1-eng-GB/192835/image-thumb__192835__social_share/Europe_seen_by_ERS_satellite.7c9aabfe.jpg", "https://europeanspaceflight.com/wp-content/uploads/2026/12/Italian-Regulator-Temporarily-Suspends-Review-of-ICEYEs-2-Billion-Euros-Avio-Takeover-Bid.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/EU-Preparing-to-Award-Arianespace-22-Launch-Contract-for-IRIS2.webp", "https://europeanspaceflight.com/wp-content/uploads/2026/12/ArianeGroup-Abruptly-Replaces-MaiaSpace-CEO-with-Head-of-Arianespace.webp"]};
 for(const k in IMG)N[k].forEach((n,i)=>n.img=IMG[k][i]||"");
 const hi=(h,m)=>{const e=esc(h),q=esc(m);const i=e.indexOf(q);return i<0?e:e.slice(0,i)+'<mark class="m">'+q+'</mark>'+e.slice(i+q.length)};
 const L={science:"Scienza",sat:"Satelliti",asteroid:"Asteroidi",policy:"Politica",rocket:"Lanci",probe:"Sonde",planet:"Pianeti",galaxy:"Universo",earth:"Terra",moon:"Luna",station:"Stazioni"};
